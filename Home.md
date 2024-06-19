@@ -3,10 +3,10 @@ Welcome to the Kingdom Management Portal wiki!
 # What is the Kingdom Management Portal
 
 ## Using KMP
-*[[App Settings]]
-*[[Security]]
-*[[Branches]]
-*[[Membership]]
+* [[App Settings]]
+* [[Security]]
+* [[Branches]]
+* [[Membership]]
 
 ## Plugins
 *[[Officers]]
