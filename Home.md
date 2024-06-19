@@ -9,24 +9,24 @@ Welcome to the Kingdom Management Portal wiki!
 * [[Membership]]
 
 ## Plugins
-*[[Officers]]
-[[Activities]]
+* [[Officers]]
+* [[Activities]]
 
 # Installation
-*[[Prerequisites]]
-*[[Install Process]]
-*[[Automating your Install]]
+* [[Prerequisites]]
+* [[Install Process]]
+* [[Automating your Install]]
 
 #Developing
 ##Environment Setup
-*[[Using Devcontainers]]
-*[[Using Codespaces]]
+* [[Using Devcontainers]]
+* [[Using Codespaces]]
 
 ##Key Concepts
-*[[CakePhp|https://cakephp.org]]
-*[[Submitting Pull Requests]]
-*[[Customizing UI]]
-*[[Writing your own Plugins]]
+* [[CakePhp|https://cakephp.org]]
+* [[Submitting Pull Requests]]
+* [[Customizing UI]]
+* [[Writing your own Plugins]]
 
 
 
