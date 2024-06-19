@@ -29,6 +29,7 @@ Welcome to the Kingdom Management Portal wiki!
 * [[Submitting Pull Requests]]
 * [[Customizing UI]]
 * [[Writing your own Plugins]]
+* [[Adding Notes to anything]]
 
 
 
