@@ -17,13 +17,14 @@ Welcome to the Kingdom Management Portal wiki!
 * [[Install Process]]
 * [[Automating your Install]]
 
-#Developing
-##Environment Setup
+# Developing
+## Environment Setup
 * [[Using Devcontainers]]
 * [[Using Codespaces]]
 
-##Key Concepts
+## Key Concepts
 * [[CakePhp|https://cakephp.org]]
+* [[Coding Standards]]
 * [[Submitting Pull Requests]]
 * [[Customizing UI]]
 * [[Writing your own Plugins]]
