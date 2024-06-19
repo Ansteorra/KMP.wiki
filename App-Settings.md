@@ -1,0 +1,41 @@
+# App Settings
+App Settings are used to store application-wide settings that are not user-specific and are not stored in the configuration file. These settings are stored in the database and can be changed by admins at runtime.
+
+Settings will be injected by the application into the database with initial settings so please check here if you see unusual behavior.
+
+all settings are strings and are stored in the database as strings. The application will convert the string to the appropriate data type as needed. For true/false settings, use 'yes' or 'no' as the value.
+
+# Special Settings
+## KMP.BranchInitRun
+
+This setting is used to determine if the system has rebuild the branch hierarchy after a database rebuild. setting this to 'recovered' will prevent the system from attempting to rebuild the branch hierarchy again.
+
+## KMP.*
+
+These settings are used to drive the Kingdom Management Portal site wide behaviors like the name of the site, kingdom, and some site wide feature flags.
+
+## Activity.*
+Display and behavior settings that impacts aspects of authorizations and activities.
+
+## Member.*
+Display and behavior settings that impacts aspects of member management.
+
+###Member.AdditionalInfo
+A list of fields that can be added to the member page by adding settings with the prefix Member.AdditionalInfo. followed by the name. The value should be the name of the field. The field will be added to the additional_info field of the member.
+
+_Example: Member.AdditionalInfo.Wiki_Page = text will add a field to the additional_info field of the member called Wiki_Page._
+
+**Data Types**
+|App Setting Value| UI element in|
+|-----------------|--------------|
+|text|Text field|
+|date|Date Field|
+|number|Numeric Field|
+|bool|Switch|
+
+
+
+### Member.ExtenralLink.*
+A list of External Links can be added to the member page by adding settings with the prefix Member.ExternalLink. followed by the name. The value should be the URL to the external link but you can use {{path->to->data}} to replace parts of the URL with member data.
+
+_Example: Member.ExternalLink.Wiki = https://wiki.ansteorra.org/{{additional_info->wiki_page}} will replace {{additional_info->wiki_page}} with the value of the wiki_page field in the additional_info of the member._
