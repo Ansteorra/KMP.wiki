@@ -20,7 +20,7 @@ Display and behavior settings that impacts aspects of authorizations and activit
 ## Member.*
 Display and behavior settings that impacts aspects of member management.
 
-###Member.AdditionalInfo
+### Member.AdditionalInfo
 A list of fields that can be added to the member page by adding settings with the prefix Member.AdditionalInfo. followed by the name. The value should be the name of the field. The field will be added to the additional_info field of the member.
 
 _Example: Member.AdditionalInfo.Wiki_Page = text will add a field to the additional_info field of the member called Wiki_Page._
