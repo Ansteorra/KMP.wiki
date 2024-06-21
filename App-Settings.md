@@ -21,7 +21,7 @@ Display and behavior settings that impacts aspects of authorizations and activit
 Display and behavior settings that impacts aspects of member management.
 
 ### Member.AdditionalInfo
-A list of fields that can be added to the member page by adding settings with the prefix **Member.AdditionalInfo.** followed by the name. The value should be the name of the field. The field will be added to the additional_info field of the member.
+A list of fields that can be added to the member page by adding settings with the prefix **Member.AdditionalInfo.**, followed by the name. The value should be the name of the field. The field will be added to the additional_info field of the member.
 
 _Example: **Member.AdditionalInfo.Wiki_Page** = text will add a field to the additional_info field of the member called **Wiki_Page**._
 
@@ -35,7 +35,7 @@ _Example: **Member.AdditionalInfo.Wiki_Page** = text will add a field to the add
 
 
 
-### Member.ExtenralLink.*
-A list of External Links can be added to the member page by adding settings with the prefix Member.ExternalLink. followed by the name. The value should be the URL to the external link but you can use {{path->to->data}} to replace parts of the URL with member data.
+### Member.ExternalLink.*
+A list of External Links can be added to the member page by adding settings with the prefix **Member.ExternalLink.**, followed by the name. The value should be the URL to the external link but you can use {{path->to->data}} to replace parts of the URL with member data.
 
-_Example: Member.ExternalLink.Wiki = https://wiki.ansteorra.org/{{additional_info->wiki_page}} will replace {{additional_info->wiki_page}} with the value of the wiki_page field in the additional_info of the member._
+_Example: **Member.ExternalLink.Wiki** = https://wiki.ansteorra.org/{{additional_info->wiki_page}} will replace {{additional_info->wiki_page}} with the value of the wiki_page field in the additional_info of the member._
