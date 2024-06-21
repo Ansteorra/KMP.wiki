@@ -3,16 +3,16 @@ App Settings are used to store application-wide settings that are not user-speci
 
 Settings will be injected by the application into the database with initial settings so please check here if you see unusual behavior.
 
-all settings are strings and are stored in the database as strings. The application will convert the string to the appropriate data type as needed. For true/false settings, use 'yes' or 'no' as the value.
+All settings are strings and are stored in the database as strings. The application will convert the string to the appropriate data type as needed. For true/false settings, use 'yes' or 'no' as the value.
 
 # Special Settings
 ## KMP.BranchInitRun
 
-This setting is used to determine if the system has rebuild the branch hierarchy after a database rebuild. setting this to 'recovered' will prevent the system from attempting to rebuild the branch hierarchy again.
+This setting is used to determine if the system has rebuilt the branch hierarchy after a database rebuild. Setting this to 'recovered' will prevent the system from attempting to rebuild the branch hierarchy again.
 
 ## KMP.*
 
-These settings are used to drive the Kingdom Management Portal site wide behaviors like the name of the site, kingdom, and some site wide feature flags.
+These settings are used to drive the Kingdom Management Portal site wide behaviors, like the name of the site, kingdom, and other site wide feature flags.
 
 ## Activity.*
 Display and behavior settings that impacts aspects of authorizations and activities.
@@ -21,9 +21,9 @@ Display and behavior settings that impacts aspects of authorizations and activit
 Display and behavior settings that impacts aspects of member management.
 
 ### Member.AdditionalInfo
-A list of fields that can be added to the member page by adding settings with the prefix Member.AdditionalInfo. followed by the name. The value should be the name of the field. The field will be added to the additional_info field of the member.
+A list of fields that can be added to the member page by adding settings with the prefix **Member.AdditionalInfo.** followed by the name. The value should be the name of the field. The field will be added to the additional_info field of the member.
 
-_Example: Member.AdditionalInfo.Wiki_Page = text will add a field to the additional_info field of the member called Wiki_Page._
+_Example: **Member.AdditionalInfo.Wiki_Page** = text will add a field to the additional_info field of the member called **Wiki_Page**._
 
 **Data Types**
 |App Setting Value| UI element in|
