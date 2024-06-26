@@ -12,6 +12,7 @@ Welcome to the Kingdom Management Portal wiki!
 * [[GitHub Issue Submitter]]
 * [[Officers]]
 * [[Activities]]
+* [[Award Recommendations]]
 
 # Installation
 * [[Prerequisites]]
