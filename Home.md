@@ -9,6 +9,7 @@ Welcome to the Kingdom Management Portal wiki!
 * [[Membership]]
 
 ## Plugins
+* [[Plugin Overview]]
 * [[GitHub Issue Submitter]]
 * [[Activities]]
 * [[Officers]]
