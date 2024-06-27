@@ -18,7 +18,6 @@ Welcome to the Kingdom Management Portal wiki!
 # Installation
 * [[Prerequisites]]
 * [[Install Process]]
-* [[Automating your Install]]
 
 # Developing
 ## Environment Setup
