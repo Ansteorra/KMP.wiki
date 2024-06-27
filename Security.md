@@ -1,7 +1,7 @@
 # Key Concepts
 KMP's security is built on a RBAC (role based access control) model.  Specifically a role is a collection of permissions and each role can be assigned to a member in multiple ways.  When a specific call is made the members current permissions are checked and then access to that call is granted if they have the required member state and permissions. 
 
-`mermaid
+```mermaid
 erDiagram
     CUSTOMER ||--o{ ORDER : places
     ORDER ||--|{ LINE-ITEM : contains
