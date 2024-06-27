@@ -3,7 +3,8 @@
 ## File Structure
 We use the standard CakePHP Plugin folder structure (we are just CakePHP plugins) the best way to get started is to run `bin/cake bake plugin [your plugin name]`
 
-```    /src
+```    
+    /src
     /plugins
         /[your plugin name]
             /config
