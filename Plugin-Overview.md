@@ -7,4 +7,4 @@ KMP ships with a few plugins that are fairly "flexible" however they are tailore
 * [[Github Issue Submitter]]: Generalized plugin used to allow users to submit issues from the site.
 * [[Activities]]: Plugin used to manage & support Activity & Martial Authorizations.
 * [[Officers]]: The ability to track and maintain accurate officer assignments
-* [[[Award Recommendations]]: A system for logged and anonymous users to submit award recommendations along with a simple workflow for Royals to use to manage and review those recommendations.
+* [[Award Recommendations]]: A system for logged and anonymous users to submit award recommendations along with a simple workflow for Royals to use to manage and review those recommendations.
