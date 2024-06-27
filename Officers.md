@@ -4,7 +4,7 @@ TBD
 erDiagram
    Departments ||--o{ Offices : contains
    Offices }o--|| Roles : uses
-   Activities ||--o{ Authorizations : contains
-   Members ||--o{ Authorizations : contains
-   Authorizations ||--o{ Authorization_Approvals: contains
+   Offices ||--o{ Officers : contains
+   Officers }o--|| Branches : contains
+   Member ||--o{ Officers : contains
 ```
