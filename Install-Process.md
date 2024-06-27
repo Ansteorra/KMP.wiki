@@ -10,5 +10,6 @@ To install KMP in a production environment you need to do the following:
 7. run `bin/cake updateDatabase`
 
 If you wish to install dev seed data also run 
+
 8. `bin/cake migrations seed --seed DevLoad`
 
