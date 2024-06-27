@@ -41,15 +41,11 @@ Fields:
 
 ```mermaid
 graph TD;
-    ar[Auth Request]-->Approver;
-    Approver-->Approve;
-    Approver-->Deny;
-    Deny-->Close_Request;
-    Approve-->Need_More_Appovers
-    Need_More_Appovers --> Yes
-    Yes --> Approver
-    Need_More_Appovers --> No
-    No --> Approve_and_Activate
+    ar[Auth Request]-->ap[Approver Review];
+    ap--approve-->cc[Do we need more approvals?];
+    ap--deny-->no[Approval Denied with Reason];
+    cc--yes-->ap
+    cc--no-->yes[Approve and Activate]
 ```
 
 
