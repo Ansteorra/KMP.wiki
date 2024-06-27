@@ -41,3 +41,26 @@ graph TD;
     youth2 -- yes --> youthGood2[Status changed to '< 18 member verified']
     youthGood1 -- Has Good Membership Info --> youthfinal[Status changed to 'verified < 18']
     youthGood2 -- Has Parent Associated --> youthfinal
+```
+
+## Member Cards
+There are two types of Member cards that can be rendered.
+
+Member cards consist of some basic information about the member and then plugin's can inject additional data. Currently the Activity plugin injects what activities a member can authorize and what authorizations a member has. 
+
+### Web Member card (/members/view_card/[id
+![image](https://github.com/Ansteorra/KMP/assets/308604/6598d710-3c0b-48fe-b128-52b63c5f2edd)
+These are accessable from the UI for the member 
+
+### Mobile Card
+![image](https://github.com/Ansteorra/KMP/assets/308604/a55c3e00-c24b-4c61-a775-2aa4218b377b)
+The Mobile card is a progressive web app that can be installed on members homescreens. This is done by sending a link to their email that they then answer on their phone.  Once installed the card will have a cache of its last read from the system and when on line updates every 5 minutes.  There is also a refresh button on the card for more immidate updates when online. 
+
+Mobile cards do not require login, the link sent to the member has a mobile token that is a 16 byte random code to allow that token to view exactly that 1 card. 
+
+Once added as a app to their home page the card will have an icon and name on their phone and be easy to access.
+
+**What about Apple or Android Wallets?**
+An Apple Wallet or Android wallet pass could be developed but they require developer agreements (which should be done at the Corporate level) also Apple requires a nominal fee of $99/year to maintain that developer agreemement. 
+
+
