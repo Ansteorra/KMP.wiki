@@ -1,0 +1,1 @@
+KMP works to adhere to the coding and naming practices of CakePHP, the current version of can be found here https://book.cakephp.org/5/en/contributing/cakephp-coding-conventions.html#coding-standards
