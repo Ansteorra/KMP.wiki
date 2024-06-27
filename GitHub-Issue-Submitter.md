@@ -12,7 +12,7 @@ To use this plugin the following AppSettings need to be configured
 You will also need to create a Personal Access Token (https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) and configure it in your app_local.php like so:
    
  
-`  'KMP' => [
+[  'KMP' => [
 
         'GitHub' => [
 
@@ -20,5 +20,6 @@ You will also need to create a Personal Access Token (https://docs.github.com/en
 
         ],
 
-    ],`
+    ],
+]
 
