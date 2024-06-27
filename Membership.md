@@ -29,6 +29,7 @@ Member core data consists of:
 
 ## Member Verification
 When a member registers their is a workflow to manage verifying required information to be fully enabled. 
+
 ```mermaid
 graph TD;
     new[New Registration]-->age[Are they 18 or older?]
@@ -40,4 +41,3 @@ graph TD;
     youth2 -- yes --> youthGood2[Status changed to '< 18 member verified']
     youthGood1 -- Has Good Membership Info --> youthfinal[Status changed to 'verified < 18']
     youthGood2 -- Has Parent Associated --> youthfinal
- ```
