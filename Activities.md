@@ -44,7 +44,8 @@ graph TD;
     ar[Auth Request]-->ap[Approver Review];
     ap--approve-->cc[Do we need more approvals?];
     ap--deny-->no[Approval Denied with Reason];
-    cc--yes-->ap
+    cc--yes-->apn[Current Approver picks next Approver]
+    apn-->ap
     cc-- no -->yes[Approve and Activate]
 ```
 
