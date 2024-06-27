@@ -41,10 +41,15 @@ Fields:
 
 ```mermaid
 graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
+    Authorization Request-->Approver;
+    Approver-->Approve;
+    Approver-->Deny;
+    Deny-->Close Request;
+    Approve-->Need More Appovers?
+    Need More Appovers? --> Yes
+    Yes --> Approver
+    Need More Approvers? --> No
+    No --> Approve and Activate
 ```
 
 
