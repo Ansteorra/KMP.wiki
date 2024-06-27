@@ -29,9 +29,9 @@ Roles consist of:
 * Name: must be unique
 * List of Permissions: The permissions granted by the role
 * List of members: The members who have the permissions and how they are granted.
-- Active: The members who have the permission currently. If the permission is a direct grant (not through an authorization or office) it can be added or removed here
-- Upcoming: Members who will have this role activated on a give date (this feature is mostly for incoming officers)
-- Previous: A list of members who have had this role, when they had it, how it was granted, and a reason they no longer have it (if available). 
+    * Active: The members who have the permission currently. If the permission is a direct grant (not through an authorization or office) it can be added or removed here
+    * Upcoming: Members who will have this role activated on a give date (this feature is mostly for incoming officers)
+    * Previous: A list of members who have had this role, when they had it, how it was granted, and a reason they no longer have it (if available). 
 
 ## Developer notes
 If you are building a new plugin and please create an initseed that includes any system permissions your plugin will need.  You can see an example at https://github.com/Ansteorra/KMP/blob/main/app/plugins/Activities/config/Seeds/InitActivitiesSeed.php 
