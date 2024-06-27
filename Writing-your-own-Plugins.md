@@ -1,0 +1,1 @@
+[[[CakePHP based Plugins|https://book.cakephp.org/5/en/plugins.html#creating-your-own-plugins]]]
