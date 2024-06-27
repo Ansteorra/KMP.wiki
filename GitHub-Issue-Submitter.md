@@ -1,4 +1,3 @@
-# Github Issue Submitter
 
 ![image](https://github.com/Ansteorra/KMP/assets/308604/670f3240-662d-4be9-b011-372987d1471f)
 
