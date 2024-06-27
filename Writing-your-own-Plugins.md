@@ -196,6 +196,98 @@ you will have to add the TableRegistry to the use section the first time you do 
 As with anything use the plugin's already developed as examples.. 
 
 ## Adding Navigation to your own pages
+Plugins can register links to be added to the navigation using events.  
+
+The first step is to create an event handler in the event folder named 'CallForNavHandler.php' (with the class name being the same) 
+
+Here is an example
+```php
+<?php
+
+namespace [plugin name]\Event;
+
+use Cake\Event\EventListenerInterface;
+
+class CallForNavHandler implements EventListenerInterface
+{
+    public function implementedEvents(): array
+    {
+        return [
+            // Custom event names let you design your application events
+            // as required.
+            \App\View\Cell\NavigationCell::VIEW_CALL_EVENT => 'callForNav',
+        ];
+    }
+
+    public function callForNav($event)
+    {
+        $user = $event->getData('user');
+        $results = [];
+        if ($event->getResult() && is_array($event->getResult())) {
+            $results = $event->getResult();
+        }
+        $appNav = []// your nav details will go here
+
+        $results = array_merge($results, $appNav);
+        return $results;
+    }
+}
+```
+
+the next step is to register the event handler in your plugin class's bootstrap method so that it looks something like this
+
+```php
+    public function bootstrap(PluginApplicationInterface $app): void
+    {
+        $handler = new CallForCellsHandler();
+        EventManager::instance()->on($handler);
+    }
+```
+you will need to add all the requisite use statements of course.
+
+Now that you have that you can add navigation data to the page while it is rendering the side nav. 
+
+There are 2 types of navigation elements
+* parent: These are the collapsable sections that hold multiple links
+* link: A link or a sub link (only 2 layer deep) to a page
+
+### Parent
+The Parent is a multidimensional array with this schema
+```php
+[
+ "type" => "parent", //Notifies the renderer this is a parent and not a link
+ "label" => "Award Recs.", //The text to display next to the icon
+ "icon" => "bi-patch-exclamation-fill", // the Bootstrap 5.3 icon to use (https://icons.getbootstrap.com/)
+ "id" => "navheader_award_recs", //ID used for collapse and or if you get creative with javascript
+ "order" => 40, // Order the item will show up vs the other parents
+]
+```
+
+### Link
+Links can be under a parent or under another link (currently we only support 2 deep so parent->link->link is the deepest the nav can render.
+
+Link array schema is
+```php
+[
+  "type" => "link", // The type to let the nav know this is a link
+  "mergePath" => ["Award Recs."], // the label of the parent to stick the link under
+  "label" => "Recommendations", //Label to render
+  "order" => 30, //Order undre the parent to render
+  "linkTypeClass" => "btn", // OPTIONAL the class to use for the link.. default is nav-link
+  "otherClasses" => "", //OPTIONAL extra classes to apply to the link when rendering it.
+  "url" => [ //the URL array used by CakePHP to build a link
+     "controller" => "Recommendations",
+     "plugin" => "Awards",
+     "action" => "index",
+     "model" => "Awards.Recommendations", // the model to look up for access checking (nav will check this model for the action and make sure the user can access it before rendering. 
+   ],
+   "icon" => "bi-megaphone",// the Bootstrap 5.3 icon to use (https://icons.getbootstrap.com/)
+   "activePaths" => [ list of URLs (other than the direct link url) that means this link (and its parent) should show as "active" or the users current location.
+        "awards/Recommendations/view/*",
+    ]
+]
+```
+**Note about Sublinks:** Sublinks take two values in mergePath. They will have the label of both the parent and the link they render under. For example "mergePath" => ["Config", "Award Events"] will place the sublink under the 'Award Events' link which is under the 'Config Parent'. Sublinks are not a different type, they are just links that have a merge path that is 2 levels deep. 
 
 ## Adding Details to a View
 
