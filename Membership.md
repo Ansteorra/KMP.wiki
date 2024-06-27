@@ -1,4 +1,4 @@
-# Members
+
 ![image](https://github.com/Ansteorra/KMP/assets/308604/6c82f99d-19aa-4e62-9d47-418c28dd3ec4)
 Members are both the users of the system and the meta data about them in the organization.  
 
