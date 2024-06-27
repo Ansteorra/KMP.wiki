@@ -37,4 +37,14 @@ Fields:
 * num. of Renewal: The number of different people who have to approve a renewal before the current authorization is replaced with a renewed authorization.
 
 
+## Authorization Workflow
+
+```mermaid
+graph TD;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
+```
+
 
