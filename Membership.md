@@ -37,7 +37,7 @@ graph TD;
     age -- no --> youth[Asssociate Parent Record]
     age -- no --> youth2[Verify Membership Information]
     youth -- yes --> youthGood1[Status changed to '< 18 parent verified']
-    youth2 -- yes --> youthGood2 [ Status changed to '< 18 member verified']
+    youth2 -- yes --> youthGood2[Status changed to '< 18 member verified']
     youthGood1 -- Has Good Membership Info --> youthfinal[Status changed to 'verified < 18']
     youthGood2 -- Has Parent Associated --> youthfinal
  ```
