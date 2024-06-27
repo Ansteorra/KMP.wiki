@@ -1,7 +1,7 @@
 Activities is a plugin that tracks and manages the process of authorizing members for the participation in various activities. The following pages and tabs are part of the Activities plugin:
 
 ```mermaid
-erDiagram;
+erDiagram
    Activity_Groups |--o{Activities
 ```
 
