@@ -127,7 +127,73 @@ class [plugin name]Plugin extends BasePlugin implements KMPPluginInterface
 [remainder of the file below here]
 ```
 
+you can now use `bash reset_dev_database.sh' found in the root of the repository and your migration will be executed.
+
+We consider it a best practice to only have 1 migration until you release to production. Once released to production with an official version create a new migration to capture the next set of data model changes... If you gen up migation after migration while in active dev you will create a lot of noise and complexity. 
+
+Now that you have your data model in the database you can use `bin/cake bake entity [plugin name].[plural model name] --table [plugin name]_[plural table name].  This will create your table and model classes.
+
+**Note:** unfortunetly the relationships will not be created correctly, they will mostly have the wrong classnames confusing the fact that the table name starts with the plugin name as a className for instance the Awards entity will have a table name of award_awards. when generating a table that relates to it, even though the entity is called "Awards" the relationship will pick it up as "AwardsAwards".. No super special answer here other than cleaning up the table once created. 
+
 ## Working with Security & Policies
+KMP uses out of the box [[Authorization|https://book.cakephp.org/authorization/3/en/index.html]] along with a few tiny tweaks. For the most part you will want a EntityPolicy and EntitiesTablePolicy for each of your entities. There are a few helper classes hanging off of the user if you need to look up access in unusual areas (check out the plugins that come with KMP for examples). 
+
+KMP comes with a base policy that you will want all of your policies to inherit from (App\Policy\BasePolicy). a bare bones CRUD policy can be as easy as the below example
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace Officers\Policy;
+
+use App\Model\Entity\Department;
+use Authorization\IdentityInterface;
+use App\Policy\BasePolicy;
+
+/**
+ * Department policy
+ */
+class [Entity Name]Policy extends BasePolicy
+{
+    protected string $REQUIRED_PERMISSION = "[Permission to check for]";
+}
+
+```
+
+When you create a new permission you need to do a few things to make it show up.
+
+1) Add it to your Init Seed 
+
+```php
+        $data = [
+            [
+                "name" => "[your permission name]",
+                "require_active_membership" => true,
+                "require_active_background_check" => false,
+                "require_min_age" => 0,
+                "is_system" => true, //Make sure to set this true!!!
+                "is_super_user" => false, //Make sure to set this false!!
+                "requires_warrant" => true,
+                "created_by" => 1,
+                "created" => DateTime::now(),
+            ]
+        ];
+
+        $table = $this->table('permissions');
+        $table->insert($data)->save();
+
+```
+You also need to make sure to delete your permission on the "down" function in your Init migration like this
+
+```php
+        $permissionsTbl = TableRegistry::getTableLocator()->get("Permissions");
+        $permissionsTbl->deleteAll(["name" => "[your permission name]"]);
+```
+
+you will have to add the TableRegistry to the use section the first time you do this.. (use Cake\ORM\TableRegistry;)
+
+As with anything use the plugin's already developed as examples.. 
 
 ## Adding Navigation to your own pages
 
