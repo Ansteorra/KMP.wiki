@@ -3,8 +3,8 @@ KMP's security is built on a RBAC (role based access control) model.  Specifical
 
 Roles can be granted by:
 * Direct Grant: Giving a member a role via the Roles admin screen
-* Active Officer: If an Office is configured to include a Role and a member is currently in that Office for a branch they will have that role
-* Active Authorization: If an authorization is configured to have a Role granted with the authorization then as long as the authorization is active the member will have that Role. 
+* Active Officer: When the Officers plugin is installed and an Office is configured to include a Role and a member is currently in that Office for a branch they will have that role (see [[Officers]])
+* Active Authorization: When the Activities plugin is installed and an authorization is configured to have a Role granted with the authorization then as long as the authorization is active the member will have that Role. (see [[Activities]])
 
 ## Permissions
 ![image](https://github.com/Ansteorra/KMP/assets/308604/4df5bebc-e4af-450f-81eb-e803f91d2f53)
@@ -19,7 +19,7 @@ A permission has the following fields:
 * Is Super User: this flag will grant a member who qualifies the equivilent of passing all permission checks (again assuming they pass the membership, background and age requirements).
 * Requires Warrant: This is a reporting feature to flag which permissions will require the crown to warrant the member.
 * System: These permissions are directly tied to code in the solution. Their names can not be changed and they can not be deleted. However the qualifications for these permissions can be changed.
-* Activities: These are a list of activities that can be authorized by a permission. 
+* Activities: If the Activities plugin is in use this is a list of activities that can be authorized by a permission. (see [[Activities]])
 * Roles: The list of Roles that the permission has been assigned to.
 
 ## Roles 
