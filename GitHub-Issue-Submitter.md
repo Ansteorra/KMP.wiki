@@ -16,5 +16,5 @@ You will also need to create a Personal Access Token (https://docs.github.com/en
         'GitHub' => [
             'Token' => 'YOUR PERSONAL ACCESS TOKEN HERE',
         ],
+    ],
 `
-    `],`
