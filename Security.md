@@ -4,7 +4,7 @@ KMP's security is built on a RBAC (role based access control) model.  Specifical
 ```mermaid
 erDiagram
     Member ||--o{ MemberRoles : contains
-    MemberRoles ||--|{ Roles : uses
+    Roles ||--|{ MemberRoles : uses
     Roles }|..|{ Permissions : uses
 ```
 
