@@ -4,6 +4,7 @@ Activities is a plugin that tracks and manages the process of authorizing member
 erDiagram
    Activity_Groups ||--o{ Activities : contains
    Activities }o--|| Permissions : uses
+   Activities }o--|| Roles : uses
    Activities ||--o{ Authorizations : contains
    Members ||--o{ Authorizations : contains
    Authorizations ||--o{ Authorization_Approvals: contains
