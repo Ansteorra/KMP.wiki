@@ -2,7 +2,7 @@ Activities is a plugin that tracks and manages the process of authorizing member
 
 ```mermaid
 erDiagram
-   Activity_Groups |--o{Activities
+   Activity_Groups ||--o{ Activities
 ```
 
 ### Pages
