@@ -45,7 +45,7 @@ graph TD;
     ap--approve-->cc[Do we need more approvals?];
     ap--deny-->no[Approval Denied with Reason];
     cc--yes-->ap
-    cc--no-->yes[Approve and Activate]
+    cc-- no -->yes[Approve and Activate]
 ```
 
 
