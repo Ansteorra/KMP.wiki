@@ -41,7 +41,7 @@ Fields:
 
 ```mermaid
 graph TD;
-    Authorization_Request-->Approver;
+    ar[Auth Request]-->Approver;
     Approver-->Approve;
     Approver-->Deny;
     Deny-->Close_Request;
