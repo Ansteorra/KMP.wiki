@@ -289,12 +289,119 @@ Link array schema is
 ```
 **Note about Sublinks:** Sublinks take two values in mergePath. They will have the label of both the parent and the link they render under. For example "mergePath" => ["Config", "Award Events"] will place the sublink under the 'Award Events' link which is under the 'Config Parent'. Sublinks are not a different type, they are just links that have a merge path that is 2 levels deep. 
 
-## Adding Details to a View
+## Injecting UI/Data in other pages.
+KMP supports injecting information during the rendering of a page via eventing.  Like with navigation to get things going the first thing we need to do is create an event handler. The event handler is named 'CallForCellsHandler.php'. This even will inherit from the special base handler class 'CallForCellHandlerBase'
 
-## Adding Tabs to a View
+```php
+<?php
+
+namespace [plugin name]\Event;
+
+use Cake\Event\EventListenerInterface;
+use App\Event\CallForCellsHandlerBase;
+
+class CallForCellsHandler extends CallForCellsHandlerBase
+{
+    protected array $viewsToTest = [
+    ];
+}
+```
+Once you have created your event you need to wire it up by adding it to the bootstrap function of your plugin like before. Add the following lines right after your other event handler
+```php
+        $handler = new CallForCellsHandler();
+        EventManager::instance()->on($handler);
+```
+
+Now that things are wired up and "listening" its time to inject our data. 
+
+During page rendering events will get called to ask all of the plugins if they have any view cells or view data to inject in the given request. 
+
+Our first step is to now create a cell for our plugin. We can do this using `bin/cake bake cell [plugin name].[cell name] this will create a cell.. I am not going to go into all the details of creating a cell as this is standard CakePHP and can be found here https://book.cakephp.org/5/en/views/cells.html#creating-a-cell.
+
+Once we have our cell we do need to adjust it so it can say when and where it wants to render.  First we need it to inherit from KMPs base cell called 'BasePluginCell'
+
+and then we need to add the relevant code so it can know when to render.
+
+Here is an example ready for implementation
+```php
+
+namespace [plugin name]\View\Cell;
+
+use Cake\View\Cell;
+use App\View\Cell\BasePluginCell;
+use Cake\ORM\Query\SelectQuery;
+use Cake\ORM\TableRegistry;
+use Cake\I18n\DateTime;
+
+class [cell name]Cell extends BasePluginCell
+{
+    static protected array $validRoutes = [
+        ['controller' => 'Members', 'action' => 'view', 'plugin' => null], // this is the route that the cell wants to render into
+    ];
+    static protected array $pluginData = [ //this is the data that KMP should use to place the cell on the page.
+        'type' => BasePluginCell::PLUGIN_TYPE_TAB, // The type of rendering this cell wants
+        'label' => 'Authorizations', //label to use 
+        'id' => 'member-authorizations', //Html ID to use for the cell
+        'order' => 1, // Order it should render among the other plugins
+        'tabBtnBadge' => null, //used for Tabs to add a badge with counts
+        'cell' => 'Activities.MemberAuthorizations' //the name of the cell to call
+    ];
+    // static method call exposed to call down to BasePluginCell with the above static information.
+    public static function getViewConfigForRoute($route)
+    {
+        return parent::getRouteEventResponse($route, self::$pluginData, self::$validRoutes);
+    }
+
+    public function initialize(): void
+    {
+    }
+
+    public function display($id)
+    {
+    }
+}
+```
+
+Different plugin types have slightly different data options. 
+
+The plugin types are:
+* PLUGIN_TYPE_TAB: Renders a tab button and then the tab body along with the other tabs at the bottom of a view page
+* PLUGIN_TYPE_DETAIL: Renders additional details to the top of a view page along with the standard details of the entity
+* PLUGIN_TYPE_JSON: Renders as its own section in a JSON response.
+
+Now that we have our ViewCell and it knows where it wants to render the last step is to add the class name to the '$viewsToTest' array in the 'CallForCellsHandler'. 
+
+Your cell will now be rendered in the detail, tabs or json of your target page. 
 
 ## Using App\KMP\StaticHelpers
+`StaticHelpers.php` contains utility functions that can be used throughout the application. Below is the documentation for the methods available in this file.
 
-## Sending Email
+* saveScaledImage: Saves a scaled version of an image to a specified directory.
+* generateToken: Create a random string (default 32 characters)
+* deleteFile: Deletes a file if it exists
+* getValue: uses a string path of [field]->[field]->[field] to find a value in an array
+* processTemplate: takes a string that contains tokens to replace using the syntax {{[path]->[to]->[data]}} and replaces those tokens with data from the supplied array. It can also replace the data with a "missing data" flag if the data isn't found in the array.
+* getAppSetting: Looks up a setting from app config (app_local.php and app.php) and if not there then the App Settings table in KMP core. If the key is missing it returns a supplied default value and creates the record in App Settings for future user modification.
+* getAppSettingsStartWith: gets all App Settings from KMP Core that have a token starting with the string provided.
+* setAppSetting: Writes a setting to KMPs core App Settings
+* makePathString: makes a path string (not for a URL) as a token to be used by Nav generation
+
+### App Settings
+You will likely come across the need to store configurable data. Unless there is a security risk (like a personal access token to Github for instance) you should use `StaticHelpers::getAppSetting('setting.name', 'default value')`. to pull that value from the systems App settings.  Once you know all of the custom app settings your plugin needs, add `StaticHelpers::getAppSetting('setting.name', 'default value')` for each of your app settings to your plugin's bootstrap function. This will make sure all of your plugin's configurations are published to App Settings even before your plugin is used. That way admin's can configure your plugin with out having to exercise every function to trigger all of your getAppSetting calls. 
 
 ## Adding Notes to a Plugin Entity
+
+KMP includes as Notes table that can be linked to any entity in the system. To add notes to anything just add a tab to the detail view of the entity you want to add the functionality to then add a call to the Notes cell. 
+
+It will look like this
+
+```php
+    <?= $this->cell('Notes', [
+        'topic_id' => $[your entity]->id, //ID to your entity
+        'topic_model' => '[your table class name]', // this will be used as the key to link the note to this type of object
+        'viewPrivate' => $user->can("viewPrivateNotes", "[your table class name]"), //this will be used to validate if users can view and create private notes for this entity or not.
+    ]) ?>
+```
+
+## If its not in this guide?
+If its not in this guide, use CakePHP's best practices and documentation.  Their documentation is great!
