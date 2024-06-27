@@ -49,7 +49,7 @@ graph TD;
     Need_More_Appovers --> Yes
     Yes --> Approver
     Need_More_Approvers --> No
-    No --> Approve and Activate
+    No --> Approve_and_Activate
 ```
 
 
