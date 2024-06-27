@@ -19,3 +19,8 @@ Member core data consists of:
     * < 18 member verified: Member CAN NOT log in until a parent account has been associated but their membership information has been verified
     * < 18 parent veriified: Member CAN log in but their membership has not been verified
     * verified < 18: Member CAN log in because their parent has been associated and their membership has been verified.
+* List of Roles: The roles (current, upcoming, and previous) that a user has been granted
+* Notes: Public and private notes associated with the Member.
+* Additional Information: Extendable data configurable through [[App Settings]]
+* Activities: The activity authorization information (see [[Activities]])
+* Offices: The officer information (see [[Officers]])
