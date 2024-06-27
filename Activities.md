@@ -23,7 +23,7 @@ Fields:
 * List of Activities
 
 ## Activity
-![image](https://github.com/Ansteorra/KMP/assets/308604/a98134cf-fa08-4f3e-b671-5c7d9f829bb2)
+![image](https://github.com/Ansteorra/KMP/assets/308604/3bd851b0-bc53-4d0b-9654-ceaf05217221)
 An Activity is something that a member can be authorized in 
 
 Fields:
