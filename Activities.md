@@ -33,8 +33,8 @@ Fields:
 * Length: Number of years an authorization is good for before it expires 
 * Min Age: The minimum age of someone to get this authorization
 * Max Age: The maximum age of someone who gets this authorization
-* # of Authorizations: The number of different people who have to approve an authorization before it is active
-* # of Renewal: The number of different people who have to approve a renewal before the current authorization is replaced with a renewed authorization.
+* num. of Authorizations: The number of different people who have to approve an authorization before it is active
+* num. of Renewal: The number of different people who have to approve a renewal before the current authorization is replaced with a renewed authorization.
 
 
 
