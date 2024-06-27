@@ -10,8 +10,8 @@ Welcome to the Kingdom Management Portal wiki!
 
 ## Plugins
 * [[GitHub Issue Submitter]]
-* [[Officers]]
 * [[Activities]]
+* [[Officers]]
 * [[Award Recommendations]]
 
 # Installation
