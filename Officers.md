@@ -1,4 +1,6 @@
-TBD
+The Officers Plugin helps manage and maintain a healthy roster of a kingdom's officers.  The system can help report and find vacancies along with make clear when an officers warrant ends or expires.  
+
+It also helps the members by building a resume of offices a member has held over time.
 
 ```mermaid
 erDiagram
