@@ -19,8 +19,25 @@ Member core data consists of:
     * < 18 member verified: Member CAN NOT log in until a parent account has been associated but their membership information has been verified
     * < 18 parent veriified: Member CAN log in but their membership has not been verified
     * verified < 18: Member CAN log in because their parent has been associated and their membership has been verified.
+    * deactivated: Member is locked out of the system until they are placed back in a valid status. 
 * List of Roles: The roles (current, upcoming, and previous) that a user has been granted
 * Notes: Public and private notes associated with the Member.
 * Additional Information: Extendable data configurable through [[App Settings]]
 * Activities: The activity authorization information (see [[Activities]])
 * Offices: The officer information (see [[Officers]])
+
+
+## Member Verification
+When a member registers their is a workflow to manage verifying required information to be fully enabled. 
+```mermaid
+graph TD;
+    new[New Registration]-->age[Are they 18 or older?]
+    age-- yes --> adult[Verify Membership Information]
+    adult -- Good Info --> goodA[Status upated to 'verified']
+    age -- no --> youth[Asssociate Parent Record]
+    age -- no --> youth2[Verify Membership Information]
+    youth -- yes --> youthGood1[Status changed to '< 18 parent verified']
+    youth2 -- yes --> youthGood2 [ Status changed to '< 18 member verified']
+    youthGood1 -- Has Good Membership Info --> youthfinal[Status changed to 'verified < 18']
+    youthGood2 -- Has Parent Associated --> youthfinal
+ ```
