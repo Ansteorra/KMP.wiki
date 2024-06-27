@@ -7,19 +7,22 @@ We use the standard CakePHP Plugin folder structure (we are just CakePHP plugins
     /src
     /plugins
         /[your plugin name]
-            /config
+            /config <-- New
+               /Migrations <-- New
+               /Seeds <-- New
             /src
                 /[your plugin name].php
                 /Controller
-                    /Component
-                /Model
-                    /Table
-                    /Entity
-                    /Behavior
-                /View
-                    /Helper
-            /templates
-                /layout
+                /Event <-- New 
+                /Model <-- New 
+                    /Table <-- New 
+                    /Entity <-- New 
+                    /Behavior <-- New 
+                /View <-- New
+                    /Cell <-- New 
+                    /Helper <-- New
+            /templates <-- New 
+                /layout <-- optional
             /tests
                 /TestCase
                 /Fixture
