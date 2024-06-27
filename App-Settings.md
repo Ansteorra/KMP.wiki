@@ -39,3 +39,12 @@ _Example: **Member.AdditionalInfo.Wiki_Page** = text will add a field to the add
 A list of External Links can be added to the member page by adding settings with the prefix **Member.ExternalLink.**, followed by the name. The value should be the URL to the external link but you can use {{path->to->data}} to replace parts of the URL with member data.
 
 _Example: **Member.ExternalLink.Wiki** = https://wiki.ansteorra.org/{{additional_info->wiki_page}} will replace {{additional_info->wiki_page}} with the value of the wiki_page field in the additional_info of the member._
+
+These links may be used on public facing features like award recommendations lookups.
+
+### Member.PrivateExternalLink.*
+A list of External Links that are only visible to authorized users (the member, and member managers) can be added to the member page by adding settings with the prefix **Member.PrivateExternalLink.**, followed by the name. The value should be the URL to the external link but you can use {{path->to->data}} to replace parts of the URL with member data.
+
+_Example: **Member.PrivateExternalLink.Wiki** = https://private_service.ansteorra.org/{{additional_info->private_service_id}} will replace {{additional_info->private_service_id}} with the value of the private_service_id field in the additional_info of the member._
+
+These links are only visible to authenticated users who have the permission to view a member record or a screen that shows member data.
