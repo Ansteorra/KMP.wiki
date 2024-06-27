@@ -50,10 +50,12 @@ Member cards consist of some basic information about the member and then plugin'
 
 ### Web Member card
 ![image](https://github.com/Ansteorra/KMP/assets/308604/6598d710-3c0b-48fe-b128-52b63c5f2edd)
+
 These are accessible from the UI for the Member under their name by clicking on "My Auth Card" 
 
 ### Mobile Card
 ![image](https://github.com/Ansteorra/KMP/assets/308604/a55c3e00-c24b-4c61-a775-2aa4218b377b)
+
 The Mobile card is a progressive web app that can be installed on members homescreens. This is done by sending a link to their email that they then answer on their phone.  Once installed the card will have a cache of its last read from the system and when on line updates every 5 minutes.  There is also a refresh button on the card for more immidate updates when online. 
 
 Mobile cards do not require login, the link sent to the member has a mobile token that is a 16 byte random code to allow that token to view exactly that 1 card. 
