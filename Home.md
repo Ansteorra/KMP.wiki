@@ -22,7 +22,6 @@ Welcome to the Kingdom Management Portal wiki!
 # Developing
 ## Environment Setup
 * [[Using Devcontainers]]
-* [[Using Codespaces]]
 
 ## Key Concepts
 * [[CakePhp|https://cakephp.org]]
