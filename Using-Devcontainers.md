@@ -1,5 +1,3 @@
-# Devcontainer development
-
 The solution comes configured to work with local installs of dev containers. So that the setup is minimal to onboard new developers. 
 
 ## Prerequisites
