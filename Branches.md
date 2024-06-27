@@ -1,4 +1,4 @@
-# Branches 
+
 ![image](https://github.com/Ansteorra/KMP/assets/308604/56991c42-bdce-4899-be9a-cbb875d6538c)
 Branches are a hierarchy to help describe the structure of your kingdom.
 
