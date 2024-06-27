@@ -48,9 +48,9 @@ There are two types of Member cards that can be rendered.
 
 Member cards consist of some basic information about the member and then plugin's can inject additional data. Currently the Activity plugin injects what activities a member can authorize and what authorizations a member has. 
 
-### Web Member card (/members/view_card/[id
+### Web Member card
 ![image](https://github.com/Ansteorra/KMP/assets/308604/6598d710-3c0b-48fe-b128-52b63c5f2edd)
-These are accessable from the UI for the member 
+These are accessible from the UI for the Member under their name by clicking on "My Auth Card" 
 
 ### Mobile Card
 ![image](https://github.com/Ansteorra/KMP/assets/308604/a55c3e00-c24b-4c61-a775-2aa4218b377b)
