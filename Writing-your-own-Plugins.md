@@ -33,11 +33,35 @@ However, there are bits and pieces we will care about that won't get generated b
 
 
 
-## Changes to the standard Plugin class
+## Data Model and Migrations
+
+To get started you are going to want to build out your data model. CakePHP really likes to have tables first so start by creating an empty init migration you can bake the init for your plugin with `bin/cake bake migration [your plugin name].init[your plugin name]`. 
+
+once you have your migration you will want to change it from a "change()" method migration to an "up/down" migration the base file should look something like this
+```php
+<?php
+
+declare(strict_types=1);
+
+use Migrations\AbstractMigration;
+
+require_once __DIR__ . '/../Seeds/InitOfficersSeed.php';
+
+class Init[your plugin name] extends AbstractMigration
+{
+    public bool $autoId = false;
+
+    public function up(): void
+    {
+    }
+
+    public function down()
+    {
+    }
+}
+```
 
 ## Working with Security & Policies
-
-## Table Naming Conventions
 
 ## Adding Navigation to your own pages
 
