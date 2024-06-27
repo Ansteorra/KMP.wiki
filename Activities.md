@@ -14,4 +14,27 @@ Activities is a plugin that tracks and manages the process of authorizing member
 ### Other Integrations
 * The Member card has data injected from the Activities plugin
 
+## Activity Groups
+![image](https://github.com/Ansteorra/KMP/assets/308604/c0b2a827-bf30-43f8-9134-f8d5987534a9)
+Activity Groups are a basic organization of Activities
+
+Fields:
+* Name: Must be unique
+* List of Activities
+
+## Activity
+![image](https://github.com/Ansteorra/KMP/assets/308604/a98134cf-fa08-4f3e-b671-5c7d9f829bb2)
+An Activity is something that a member can be authorized in 
+
+Fields:
+* Name: Must be unique
+* Authorized By: The specific Permission that can authorize this Activity
+* Grants Role: The role that that a user with this authorization has for the length of their authorization
+* Length: Number of years an authorization is good for before it expires 
+* Min Age: The minimum age of someone to get this authorization
+* Max Age: The maximum age of someone who gets this authorization
+* # of Authorizations: The number of different people who have to approve an authorization before it is active
+* # of Renewal: The number of different people who have to approve a renewal before the current authorization is replaced with a renewed authorization.
+
+
 
