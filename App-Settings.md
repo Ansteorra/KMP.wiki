@@ -1,3 +1,12 @@
+
+
+App Settings are used to store application-wide settings that are not user-specific and are not stored in the configuration file. These settings are stored in the database and can be changed by admins at runtime.
+
+Settings will be injected by the application into the database with initial settings so please check here if you see unusual behavior.
+
+All settings are strings and are stored in the database as strings. The application will convert the string to the appropriate data type as needed. For true/false settings, use 'yes' or 'no' as the value.
+
+# Data Model
 ```mermaid
 erDiagram
     app_settings {
@@ -11,12 +20,6 @@ erDiagram
     }
 
 ```
-
-App Settings are used to store application-wide settings that are not user-specific and are not stored in the configuration file. These settings are stored in the database and can be changed by admins at runtime.
-
-Settings will be injected by the application into the database with initial settings so please check here if you see unusual behavior.
-
-All settings are strings and are stored in the database as strings. The application will convert the string to the appropriate data type as needed. For true/false settings, use 'yes' or 'no' as the value.
 
 # Special Settings
 ## KMP.BranchInitRun
