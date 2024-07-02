@@ -14,12 +14,12 @@ erDiagram
         datetime modified 
         int modified_by 
         varchar name UK 
-        int parent_id 
+        int parent_id FK 
         int rght 
     }
+    branches }o--|| branches : "parent_id"
     members }o--|| branches : "branch_id"
 ```
-
 Out of the Box Branches consist of:
 * Name: The name of the branch
 * Location: General description of where the Branch operates
