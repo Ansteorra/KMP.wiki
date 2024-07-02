@@ -2,12 +2,67 @@ Activities is a plugin that tracks and manages the process of authorizing member
 
 ```mermaid
 erDiagram
-   Activity_Groups ||--o{ Activities : contains
-   Activities }o--|| Permissions : uses
-   Activities }o--|| Roles : uses
-   Activities ||--o{ Authorizations : contains
-   Members ||--o{ Authorizations : contains
-   Authorizations ||--o{ Authorization_Approvals: contains
+    activities_activities {
+        int activity_group_id FK 
+        datetime created 
+        int created_by 
+        datetime deleted 
+        int grants_role_id 
+        int id PK 
+        int maximum_age 
+        int minimum_age 
+        datetime modified 
+        int modified_by 
+        varchar name UK 
+        int num_required_authorizors 
+        int num_required_renewers 
+        int permission_id FK 
+        int term_length 
+    }
+
+    activities_activity_groups {
+        datetime created 
+        int created_by 
+        datetime deleted 
+        int id PK 
+        datetime modified 
+        int modified_by 
+        varchar name UK 
+    }
+
+    activities_authorization_approvals {
+        tinyint approved 
+        int approver_id FK 
+        varchar approver_notes 
+        int authorization_id FK 
+        varchar authorization_token 
+        int id PK 
+        datetime requested_on 
+        datetime responded_on 
+    }
+
+    activities_authorizations {
+        int activity_id FK 
+        int approval_count 
+        timestamp created 
+        datetime expires_on 
+        int granted_member_role_id FK 
+        int id PK 
+        tinyint is_renewal 
+        int member_id FK 
+        varchar revoked_reason 
+        int revoker_id 
+        datetime start_on 
+        varchar status 
+    }
+
+    activities_activities }o--|| activities_activity_groups : "activity_group_id"
+    activities_activities }o--|| permissions : "permission_id"
+    activities_authorizations }o--|| activities_activities : "activity_id"
+    activities_authorization_approvals }o--|| activities_authorizations : "authorization_id"
+    activities_authorization_approvals }o--|| members : "approver_id"
+    activities_authorizations }o--|| member_roles : "granted_member_role_id"
+    activities_authorizations }o--|| members : "member_id"
 ```
 
 ### Pages
