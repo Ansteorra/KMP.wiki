@@ -4,11 +4,65 @@ It also helps the members by building a resume of offices a member has held over
 
 ```mermaid
 erDiagram
-   Departments ||--o{ Offices : contains
-   Offices }o--|| Roles : uses
-   Offices ||--o{ Officers : contains
-   Officers }o--|| Branches : contains
-   Member ||--o{ Officers : contains
+    officers_departments {
+        datetime created 
+        int created_by 
+        datetime deleted 
+        int id PK 
+        datetime modified 
+        int modified_by 
+        varchar name UK 
+    }
+
+    officers_officers {
+        datetime approval_date 
+        int approver_id 
+        int branch_id FK 
+        datetime created 
+        int created_by 
+        varchar deputy_description 
+        datetime expires_on 
+        int granted_member_role_id 
+        int id PK 
+        int member_id FK 
+        datetime modified 
+        int modified_by 
+        int office_id FK 
+        int reports_to_branch_id FK 
+        int reports_to_office_id FK 
+        varchar revoked_reason 
+        int revoker_id 
+        datetime start_on 
+        varchar status 
+    }
+
+    officers_offices {
+        tinyint can_skip_report 
+        datetime created 
+        int created_by 
+        datetime deleted 
+        int department_id FK 
+        int deputy_to_id FK 
+        int grants_role_id FK 
+        int id PK 
+        tinyint kingdom_only 
+        datetime modified 
+        int modified_by 
+        varchar name UK 
+        tinyint only_one_per_branch 
+        tinyint required_office 
+        tinyint requires_warrant 
+        int term_length 
+    }
+
+    officers_offices }o--|| officers_departments : "department_id"
+    officers_officers }o--|| branches : "branch_id"
+    officers_officers }o--|| branches : "reports_to_branch_id"
+    officers_officers }o--|| members : "member_id"
+    officers_officers }o--|| officers_offices : "office_id"
+    officers_officers }o--|| officers_offices : "reports_to_office_id"
+    officers_offices }o--|| officers_offices : "deputy_to_id"
+    officers_offices }o--|| roles : "grants_role_id"
 ```
 
 
