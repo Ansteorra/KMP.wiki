@@ -20,7 +20,7 @@ erDiagram
         datetime modified 
         int modified_by 
         varchar name UK 
-        int parent_id 
+        int parent_id FK 
         int rght 
     }
 
@@ -122,7 +122,7 @@ erDiagram
         int permission_id FK 
         int role_id FK 
     }
-
+    branches }o--|| branches : "parent_id"
     members }o--|| branches : "branch_id"
     member_roles }o--|| members : "approver_id"
     member_roles }o--|| members : "member_id"
