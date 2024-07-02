@@ -43,6 +43,17 @@ erDiagram
         datetime start_date 
     }
 
+    awards_levels {
+        datetime created 
+        int created_by 
+        datetime deleted 
+        int id PK 
+        datetime modified 
+        int modified_by 
+        varchar name UK 
+        int progression_order 
+    }
+
     awards_recommendations {
         int award_id FK 
         int branch_id FK 
