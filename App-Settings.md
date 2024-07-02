@@ -1,4 +1,6 @@
 
+![image](https://github.com/Ansteorra/KMP/assets/308604/a27b0b2d-e077-4d58-90b0-576769cb92a3)
+
 
 App Settings are used to store application-wide settings that are not user-specific and are not stored in the configuration file. These settings are stored in the database and can be changed by admins at runtime.
 
