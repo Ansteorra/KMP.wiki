@@ -2,6 +2,52 @@
 ![image](https://github.com/Ansteorra/KMP/assets/308604/6c82f99d-19aa-4e62-9d47-418c28dd3ec4)
 Members are both the users of the system and the meta data about them in the organization.  
 
+
+```mermaid
+erDiagram
+    members {
+        longtext additional_info 
+        date background_check_expires_on 
+        int birth_month 
+        int birth_year 
+        int branch_id FK 
+        varchar city 
+        datetime created 
+        int created_by 
+        datetime deleted 
+        varchar email_address UK 
+        int failed_login_attempts 
+        varchar first_name 
+        int id PK 
+        datetime last_failed_login 
+        datetime last_login 
+        varchar last_name 
+        varchar membership_card_path 
+        date membership_expires_on 
+        varchar membership_number 
+        varchar middle_name 
+        varchar mobile_card_token 
+        datetime modified 
+        int modified_by 
+        int parent_id 
+        varchar password 
+        varchar password_token 
+        datetime password_token_expires_on 
+        varchar phone_number 
+        varchar sca_name 
+        varchar state 
+        varchar status 
+        varchar street_address 
+        int verified_by 
+        datetime verified_date 
+        varchar zip 
+    }
+    member_roles }o--|| members : "approver_id"
+    member_roles }o--|| members : "member_id"
+    members }o--|| branches : "branch_id"
+    officers_officers }o--|| members : "member_id"
+```
+
 Member core data consists of: 
 * SCA Name: The SCA name they go by 
 * Legal First, Middle and Last names
