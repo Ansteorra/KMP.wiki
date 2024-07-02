@@ -93,7 +93,6 @@ erDiagram
     member_roles }o--|| members : "approver_id"
     member_roles }o--|| members : "member_id"
     member_roles }o--|| roles : "role_id"
-    members }o--|| branches : "branch_id"
     roles_permissions }o--|| permissions : "permission_id"
     roles_permissions }o--|| roles : "role_id"
 ```
