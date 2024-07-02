@@ -26,6 +26,7 @@ Welcome to the Kingdom Management Portal wiki!
 ## Key Concepts
 * [[CakePhp|https://cakephp.org]]
 * [[Coding Standards]]
+* [[Core ERD]]
 * [[Submitting Pull Requests]]
 * [[Customizing UI]]
 * [[Writing your own Plugins]]
