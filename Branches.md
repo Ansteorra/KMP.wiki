@@ -2,6 +2,24 @@
 ![image](https://github.com/Ansteorra/KMP/assets/308604/56991c42-bdce-4899-be9a-cbb875d6538c)
 Branches are a hierarchy to help describe the structure of your kingdom.
 
+```mermaid
+erDiagram
+    branches {
+        datetime created 
+        int created_by 
+        datetime deleted 
+        int id PK 
+        int lft 
+        varchar location 
+        datetime modified 
+        int modified_by 
+        varchar name UK 
+        int parent_id 
+        int rght 
+    }
+    members }o--|| branches : "branch_id"
+```
+
 Out of the Box Branches consist of:
 * Name: The name of the branch
 * Location: General description of where the Branch operates
