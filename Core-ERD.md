@@ -1,3 +1,5 @@
+Below is an ERD of the core tables, As you build a plugin you can reference these tables from your code or make relationships with these tables in your migration.  However do not change these tables.. If you make a relationship, the direction of the FK should be an update to your table schema to FK these tables and not the other way around.  
+
 ```mermaid
 erDiagram
     app_settings {
