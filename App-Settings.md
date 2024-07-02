@@ -1,3 +1,16 @@
+```mermaid
+erDiagram
+    app_settings {
+        datetime created 
+        int created_by 
+        int id PK 
+        datetime modified 
+        int modified_by 
+        varchar name UK 
+        varchar value 
+    }
+
+```
 
 App Settings are used to store application-wide settings that are not user-specific and are not stored in the configuration file. These settings are stored in the database and can be changed by admins at runtime.
 
