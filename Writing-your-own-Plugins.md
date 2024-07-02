@@ -403,5 +403,17 @@ It will look like this
     ]) ?>
 ```
 
+## Creating a Mermaid ERD document
+After you have a good migration, if you are using our devcontainer you can use the bash script create a mermaid erd section for your documentation
+
+`bash create_erd.sh`
+
+When it asks for a connection hit tab (the devcontainer configures a connection suggestion) and then select the KMP_DEV database and the tables you want to create an ERD for.
+
+Once created, you can cut and past the content of scratch.mmd into your GH wiki.
+
+More info about mermaid diagrams can be found here: https://mermaid.js.org/intro/
+More info about the script being used to created these ERD diagrams can be found here: https://github.com/KarnerTh/mermerd
+
 ## If its not in this guide?
 If its not in this guide, use CakePHP's best practices and documentation.  Their documentation is great!
