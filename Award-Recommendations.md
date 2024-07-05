@@ -57,6 +57,7 @@ erDiagram
     awards_recommendations {
         int award_id FK 
         int branch_id FK 
+        varchar contact_email 
         varchar contact_number 
         datetime created 
         int created_by 
