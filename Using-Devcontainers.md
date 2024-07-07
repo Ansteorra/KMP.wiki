@@ -11,3 +11,18 @@ There are many ways to use Devcontainers and more information about supported to
 Because the solution uses plan jane dev containers the solution is also compatible with GitHub codespaces if a developer wishes to develop on the web or without a local deployment of the container. However the MySQL extension in VS code may not work in these use cases as the connection is to localhost and with codespaces that isn't quite correct.
 
 This is the supported method to develop for KMP and while pure local installs are possible, we can't provide support for others methods of dev deployment
+
+##environment variables
+in order to configure a local development environment there are some environmental variables your container will need access to
+
+These are already configured and injected via your devcontainer.json
+* $MYSQL_DEV_USERNAME : username that the script will create for your local database (
+* $MYSQL_DEV_PASSWORD : password the script will use for the local database
+* $MYSQL_DEV_DB_NAME : name of the local database
+* $EMAIL_DEV_SMTP_HOST : SMTP server to use for testing email sending
+* $EMAIL_DEV_SMTP_PORT : port of the SMTP server
+* $EMAIL_DEV_SMTP_USERNAME : username to auth the SMTP server
+
+This one the devcontainer.json will pull from your local system so save it in your .bash_profile or some other system level that will add it to your environment variables on boot up. 
+* $EMAIL_DEV_SMTP_PASSWORD : password to auth the SMTP server
+
