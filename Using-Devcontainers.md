@@ -22,7 +22,11 @@ These are already configured and injected via your devcontainer.json
 * $EMAIL_DEV_SMTP_HOST : SMTP server to use for testing email sending
 * $EMAIL_DEV_SMTP_PORT : port of the SMTP server
 * $EMAIL_DEV_SMTP_USERNAME : username to auth the SMTP server
+* $EMAIL_DEV_SMTP_PASSWORD : password to auth the SMTP server //if you are going to set this pull it from your local environment do not store it in the devcontainer.json!
 
-This one the devcontainer.json will pull from your local system so save it in your .bash_profile or some other system level that will add it to your environment variables on boot up. 
-* $EMAIL_DEV_SMTP_PASSWORD : password to auth the SMTP server
+
+##Using Mailhog
+The default devcontainer is configured to use a local fake SMTP server and mail catcher called MailHog (https://github.com/mailhog/MailHog) it does not require a username or password for smtp or web viewing of the emails sent which can be viewed in the Web UI on port 8025.
+
+
 
