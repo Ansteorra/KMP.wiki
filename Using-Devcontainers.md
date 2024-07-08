@@ -22,11 +22,11 @@ These are already configured and injected via your devcontainer.json
 * $EMAIL_DEV_SMTP_HOST : SMTP server to use for testing email sending
 * $EMAIL_DEV_SMTP_PORT : port of the SMTP server
 * $EMAIL_DEV_SMTP_USERNAME : username to auth the SMTP server
-* $EMAIL_DEV_SMTP_PASSWORD : password to auth the SMTP server //if you are going to set this pull it from your local environment do not store it in the devcontainer.json!
+* $EMAIL_DEV_SMTP_PASSWORD : password to auth the SMTP server (if you are not using MailPit and will be connecting to a real SMTP server do not set this in your devcontainer, load this from your local machine or other protected source.. )
 
 
-##Using Mailhog
-The default devcontainer is configured to use a local fake SMTP server and mail catcher called MailHog (https://github.com/mailhog/MailHog) it does not require a username or password for smtp or web viewing of the emails sent which can be viewed in the Web UI on port 8025.
+##Using MailPit
+The default devcontainer is configured to use a local fake SMTP server and mail catcher called MailPit (https://github.com/axllent/mailpit) it does not require a username or password for smtp or web viewing of the emails sent which can be viewed in the Web UI on port 8025 by going to http://localhost:8025.  While the SMTP is set up with a dummy user and password the web ui to check your emails is not. 
 
 
 
