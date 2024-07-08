@@ -12,7 +12,7 @@ Because the solution uses plan jane dev containers the solution is also compatib
 
 This is the supported method to develop for KMP and while pure local installs are possible, we can't provide support for others methods of dev deployment
 
-##environment variables
+## Environment Variables
 in order to configure a local development environment there are some environmental variables your container will need access to
 
 These are already configured and injected via your devcontainer.json
@@ -25,7 +25,7 @@ These are already configured and injected via your devcontainer.json
 * $EMAIL_DEV_SMTP_PASSWORD : password to auth the SMTP server (if you are not using MailPit and will be connecting to a real SMTP server do not set this in your devcontainer, load this from your local machine or other protected source.. )
 
 
-##Using MailPit
+## Using MailPit
 The default devcontainer is configured to use a local fake SMTP server and mail catcher called MailPit (https://github.com/axllent/mailpit) it does not require a username or password for smtp or web viewing of the emails sent which can be viewed in the Web UI on port 8025 by going to http://localhost:8025.  While the SMTP is set up with a dummy user and password the web ui to check your emails is not. 
 
 
