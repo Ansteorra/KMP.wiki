@@ -43,13 +43,23 @@ A list of fields that can be added to the member page by adding settings with th
 
 _Example: **Member.AdditionalInfo.Wiki_Page** = text will add a field to the additional_info field of the member called **Wiki_Page**._
 
-**Data Types**
+**App Setting Value**
+The value used to construct your field is made up of two parts that are pipe delimited. 
+
+* Field Type: See Below
+* Field Permissions:
+- user: members can edit these fields for their own accounts
+- manager_only: this field is NOT visible at all to a member unless they have "manage members" permissions
+
+
+**Field Types**
 |App Setting Value| UI element in|
 |-----------------|--------------|
 |text|Text field|
 |date|Date Field|
 |number|Numeric Field|
 |bool|Switch|
+|select|Dropdown|
 
 
 
