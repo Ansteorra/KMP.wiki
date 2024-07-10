@@ -67,7 +67,8 @@ The value used to construct your field is made up of two parts that are pipe del
 |text|Text Field|None|Visible|Editable by Managers|
 |text\|user|Text FIeld|None|Visible|Editble by Users and Managers|
 |bool\|manager_only|Bootstrap Switch|None|Only Managers|Editable by Managers|
-|select:yes,no,maybe|Dropdown|yes, no, maybe|Visible|Editable by Managers| 
+|select:yes,no,maybe|Dropdown|yes, no, maybe|Visible|Editable by Managers|
+|select:yes,no,maybe\|user|Dropdown|yes, no, maybe|Visible|Editble by Users and Managers|  
 
 
 
