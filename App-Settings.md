@@ -59,6 +59,7 @@ The value used to construct your field is made up of two parts that are pipe del
 |number|Numeric Field|
 |bool|Switch|
 |select|Dropdown|
+
 *select splits on a `:` and takes a comma separated list of options
 
 **Examples**
