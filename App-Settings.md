@@ -51,7 +51,6 @@ The value used to construct your field is made up of two parts that are pipe del
   - user: members can edit these fields for their own accounts
   - manager_only: this field is NOT visible at all to a member unless they have "manage members" permissions
 
-
 **Field Types**
 |App Setting Value| UI element in|
 |-----------------|--------------|
@@ -60,6 +59,12 @@ The value used to construct your field is made up of two parts that are pipe del
 |number|Numeric Field|
 |bool|Switch|
 |select|Dropdown|
+*select splits on a `:` and takes a comma separated list of options
+
+**Examples**
+|Example|Field Displayed|Option List|Visibility|Editablity|
+|text|Text Field|None|Visible|Editable by Managers|
+|text\|user|Text FIeld|None|Visible|Editble by Users and Managers|
 
 
 
