@@ -65,11 +65,11 @@ The value used to construct your field is made up of two parts that are pipe del
 **Examples**
 |Example|Field Displayed|Option List|Visibility|Editablity|
 |-------|---------------|-----------|----------|----------|
-|text|Text Field|None|Visible|Editable by Managers|
-|text\|user|Text FIeld|None|Visible|Editble by Users and Managers|
+|text|Text Field|None|All|Editable by Managers|
+|text\|user|Text FIeld|None|All|Editble by Users and Managers|
 |bool\|manager_only|Bootstrap Switch|None|Only Managers|Editable by Managers|
-|select:yes,no,maybe|Dropdown|yes, no, maybe|Visible|Editable by Managers|
-|select:yes,no,maybe\|user|Dropdown|yes, no, maybe|Visible|Editble by Users and Managers|  
+|select:yes,no,maybe|Dropdown|yes, no, maybe|All|Editable by Managers|
+|select:yes,no,maybe\|user|Dropdown|yes, no, maybe|All|Editble by Users and Managers|  
 
 
 
