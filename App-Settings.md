@@ -71,10 +71,12 @@ The value used to construct your field is made up of three parts that are pipe d
 |Example|Field Displayed|Option List|Visibility|JSON Access|Editablity|
 |-------|---------------|-----------|----------|-----------|----------|
 |text|Text Field|None|All|No|Editable by Managers|
+|text\|\|public|Text Field|None|All|JSON|Editable by Managers|
 |text\|user|Text FIeld|None|All|No|Editble by Users and Managers|
 |bool\|manager_only|Bootstrap Switch|None|Only Managers|No|Editable by Managers|
 |select:yes,no,maybe|Dropdown|yes, no, maybe|All|No|Editable by Managers|
 |select:yes,no,maybe\|user|Dropdown|yes, no, maybe|All|No|Editble by Users and Managers|  
+|select:yes,no,maybe\|user\|public|Dropdown|yes, no, maybe|All|Yes|Editble by Users and Managers|  
 
 
 
