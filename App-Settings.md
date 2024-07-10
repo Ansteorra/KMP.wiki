@@ -44,12 +44,17 @@ A list of fields that can be added to the member page by adding settings with th
 _Example: **Member.AdditionalInfo.Wiki_Page** = text will add a field to the additional_info field of the member called **Wiki_Page**._
 
 **App Setting Value**
-The value used to construct your field is made up of two parts that are pipe delimited. 
+The value used to construct your field is made up of three parts that are pipe delimited. 
 
 * Field Type: See Below
 * Field Permissions:
+  - [null]: visible to members but not editable by members
   - user: members can edit these fields for their own accounts
   - manager_only: this field is NOT visible at all to a member unless they have "manage members" permissions
+* Field Public Visibility:
+  - [null]: Not accessible without being authenticated (either as the user or someone who can manage members
+  - public: Field can be accessed by the member id via a JSON call (used by the award rec forms for example)
+  - 
 
 **Field Types**
 |App Setting Value| UI element in|
@@ -63,13 +68,13 @@ The value used to construct your field is made up of two parts that are pipe del
 *select splits on a `:` and takes a comma separated list of options
 
 **Examples**
-|Example|Field Displayed|Option List|Visibility|Editablity|
-|-------|---------------|-----------|----------|----------|
-|text|Text Field|None|All|Editable by Managers|
-|text\|user|Text FIeld|None|All|Editble by Users and Managers|
-|bool\|manager_only|Bootstrap Switch|None|Only Managers|Editable by Managers|
-|select:yes,no,maybe|Dropdown|yes, no, maybe|All|Editable by Managers|
-|select:yes,no,maybe\|user|Dropdown|yes, no, maybe|All|Editble by Users and Managers|  
+|Example|Field Displayed|Option List|Visibility|JSON Access|Editablity|
+|-------|---------------|-----------|----------|-----------|----------|
+|text|Text Field|None|All|No|Editable by Managers|
+|text\|user|Text FIeld|None|All|No|Editble by Users and Managers|
+|bool\|manager_only|Bootstrap Switch|None|Only Managers|No|Editable by Managers|
+|select:yes,no,maybe|Dropdown|yes, no, maybe|All|No|Editable by Managers|
+|select:yes,no,maybe\|user|Dropdown|yes, no, maybe|All|No|Editble by Users and Managers|  
 
 
 
