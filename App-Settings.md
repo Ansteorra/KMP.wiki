@@ -63,6 +63,7 @@ The value used to construct your field is made up of two parts that are pipe del
 
 **Examples**
 |Example|Field Displayed|Option List|Visibility|Editablity|
+|-------|---------------|-----------|----------|----------|
 |text|Text Field|None|Visible|Editable by Managers|
 |text\|user|Text FIeld|None|Visible|Editble by Users and Managers|
 
