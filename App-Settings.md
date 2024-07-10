@@ -75,7 +75,7 @@ The value used to construct your field is made up of three parts that are pipe d
 |text\|user|Text FIeld|None|All|No|Editble by Users and Managers|
 |bool\|manager_only|Bootstrap Switch|None|Only Managers|No|Editable by Managers|
 |select:yes,no,maybe|Dropdown|yes, no, maybe|All|No|Editable by Managers|
-|select:yes,no,maybe\|\|public|Dropdown|yes, no, maybe|All|No|Editable by Managers|
+|select:yes,no,maybe\|\|public|Dropdown|yes, no, maybe|All|yes|Editable by Managers|
 |select:yes,no,maybe\|user|Dropdown|yes, no, maybe|All|No|Editble by Users and Managers|  
 |select:yes,no,maybe\|user\|public|Dropdown|yes, no, maybe|All|Yes|Editble by Users and Managers|  
 
