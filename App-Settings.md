@@ -48,8 +48,8 @@ The value used to construct your field is made up of two parts that are pipe del
 
 * Field Type: See Below
 * Field Permissions:
-- user: members can edit these fields for their own accounts
-- manager_only: this field is NOT visible at all to a member unless they have "manage members" permissions
+  - user: members can edit these fields for their own accounts
+  - manager_only: this field is NOT visible at all to a member unless they have "manage members" permissions
 
 
 **Field Types**
