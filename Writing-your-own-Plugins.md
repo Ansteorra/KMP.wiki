@@ -392,6 +392,7 @@ Your cell will now be rendered in the detail, tabs or json of your target page.
 * getAppSettingsStartWith: gets all App Settings from KMP Core that have a token starting with the string provided.
 * setAppSetting: Writes a setting to KMPs core App Settings
 * makePathString: makes a path string (not for a URL) as a token to be used by Nav generation
+* pluginEnabled: returns true/false if the plugin is enabled based on Plugin.[variable passed in].Active == true.
 
 ### App Settings
 You will likely come across the need to store configurable data. Unless there is a security risk (like a personal access token to Github for instance) you should use `StaticHelpers::getAppSetting('setting.name', 'default value')`. to pull that value from the systems App settings.  Once you know all of the custom app settings your plugin needs, add `StaticHelpers::getAppSetting('setting.name', 'default value')` for each of your app settings to your plugin's bootstrap function. This will make sure all of your plugin's configurations are published to App Settings even before your plugin is used. That way admin's can configure your plugin with out having to exercise every function to trigger all of your getAppSetting calls. 
