@@ -32,6 +32,10 @@ This setting is used to determine if the system has rebuilt the branch hierarchy
 
 These settings are used to drive the Kingdom Management Portal site wide behaviors, like the name of the site, kingdom, and other site wide feature flags.
 
+## Plugins.*.Active
+
+These settings are feature flags to enable or disable properly developed plugins. A plugin will be considered active if the value is `yes` (all lower case) any other value the plugin will be considered inactive.
+
 ## Activity.*
 Display and behavior settings that impacts aspects of authorizations and activities.
 
