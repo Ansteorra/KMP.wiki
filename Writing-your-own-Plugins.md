@@ -306,6 +306,9 @@ use App\Event\CallForCellsHandlerBase;
 
 class CallForCellsHandler extends CallForCellsHandlerBase
 {
+    //this is used by the base class to determine if your plugin is enabled
+    protected string $pluginName = '[plugin name]';
+    // this is the list of views that are potentially injectable that will be tested if the plugin is enabled.
     protected array $viewsToTest = [
     ];
 }
