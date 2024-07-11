@@ -395,7 +395,11 @@ Your cell will now be rendered in the detail, tabs or json of your target page.
 * pluginEnabled: returns true/false if the plugin is enabled based on Plugin.[variable passed in].Active == true.
 
 ### App Settings
-You will likely come across the need to store configurable data. Unless there is a security risk (like a personal access token to Github for instance) you should use `StaticHelpers::getAppSetting('setting.name', 'default value')`. to pull that value from the systems App settings.  Once you know all of the custom app settings your plugin needs, add `StaticHelpers::getAppSetting('setting.name', 'default value')` for each of your app settings to your plugin's bootstrap function. This will make sure all of your plugin's configurations are published to App Settings even before your plugin is used. That way admin's can configure your plugin with out having to exercise every function to trigger all of your getAppSetting calls. 
+You will likely come across the need to store configurable data. Unless there is a security risk (like a personal access token to Github for instance) you should use `StaticHelpers::getAppSetting('setting.name', 'default value')`. to pull that value from the systems App settings.  
+
+Once you know all of the custom app settings your plugin needs, add `StaticHelpers::getAppSetting('setting.name', 'default value')` for each of your app settings to your plugin's bootstrap function. This will make sure all of your plugin's configurations are published to App Settings even before your plugin is used. That way admin's can configure your plugin with out having to exercise every function to trigger all of your getAppSetting calls. 
+
+Another app setting you should include in your bootstrap is your plugin's feature flag which should look something like `StaticHelpers::getAppSetting("Plugin.[plugin name].Active", "yes");`. setting the default value to "yes" will enable your plugin by default.
 
 ## Adding Notes to a Plugin Entity
 
