@@ -221,6 +221,10 @@ class CallForNavHandler implements EventListenerInterface
 
     public function callForNav($event)
     {
+        //check if your plugin is enabled and return null if not.
+        if (StaticHelpers::pluginEnabled('[plugin name]') == false) {
+            return null;
+        }
         $user = $event->getData('user');
         $results = [];
         if ($event->getResult() && is_array($event->getResult())) {
