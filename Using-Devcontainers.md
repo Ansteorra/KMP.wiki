@@ -12,6 +12,18 @@ Because the solution uses plan jane dev containers the solution is also compatib
 
 This is the supported method to develop for KMP and while pure local installs are possible, we can't provide support for others methods of dev deployment
 
+## Using Visual Studio Code, 4 steps to a running environment
+Once you have Docker Desktop, VS Code, and the Devcontainer extension installed you can get an environment up and running pretty quickly:
+
+1) click the little green <> icon in the bottom left of Visual Studio
+![Screenshot 2024-10-13 at 10 18 52 PM](https://github.com/user-attachments/assets/b2b847bf-b12a-44e8-93a0-3091f437d86f)
+
+2) select "Open Remote Repository" & select "Open Repository from GitHub" 
+
+3) Search for Ansteorra/KMP (or github.com/Ansteorra/KMP)
+
+4) Once it loads click the green icon again and then select "Continue Working in Container Volume"
+
 ## Environment Variables
 in order to configure a local development environment there are some environmental variables your container will need access to
 
